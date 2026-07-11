@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PENALTY // Hack United</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ SCREEN 1: TEAM SELECT ============ -->
+  <section id="screen-select" class="screen active">
+    <header class="topbar">
+      <span class="topbar-tag">HACK UNITED — SPORTS TRACK</span>
+      <h1 class="title">PENALTY&nbsp;<span class="cursor">_</span></h1>
+    </header>
+
+    <div class="team-grid">
+      <button class="team-card" data-team="france">
+        <span class="flag">🇫🇷</span>
+        <span class="team-name">France</span>
+      </button>
+      <button class="team-card" data-team="spain">
+        <span class="flag">🇪🇸</span>
+        <span class="team-name">Spain</span>
+      </button>
+      <button class="team-card" data-team="argentina">
+        <span class="flag">🇦🇷</span>
+        <span class="team-name">Argentina</span>
+      </button>
+      <button class="team-card" data-team="norway">
+        <span class="flag">🇳🇴</span>
+        <span class="team-name">Norway</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 2: GAME ============ -->
+  <section id="screen-game" class="screen">
+    <header class="scoreboard">
+      <div class="score-side">
+        <span class="score-flag" id="user-flag"></span>
+        <span class="score-name" id="user-name"></span>
+      </div>
+      <div class="score-center">
+        <span id="score-display">0 — 0</span>
+        <span class="round-label" id="round-label">KICK 1 / 5</span>
+      </div>
+      <div class="score-side">
+        <span class="score-name" id="opp-name"></span>
+        <span class="score-flag" id="opp-flag"></span>
+      </div>
+    </header>
+
+    <div class="pitch">
+      <div class="goal">
+        <div class="goal-post left"></div>
+        <div class="goal-post right"></div>
+        <div class="crossbar"></div>
+      </div>
+      <div class="keeper" id="keeper">🧤</div>
+      <div class="ball" id="ball">⚽</div>
+    </div>
+
+    <div class="players-row">
+      <div class="player-list" id="user-players"></div>
+      <div class="player-list" id="opp-players"></div>
+    </div>
+
+    <p class="log-line" id="log-line">Pick your shot.</p>
+
+    <div class="controls">
+      <button class="shot-btn" data-dir="left">◀ LEFT</button>
+      <button class="shot-btn" data-dir="straight">▲ STRAIGHT</button>
+      <button class="shot-btn" data-dir="right">RIGHT ▶</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3: RESULT ============ -->
+  <section id="screen-result" class="screen">
+    <div class="flag-fill" id="flag-fill"></div>
+    <h1 class="result-title" id="result-title"></h1>
+    <p class="result-sub" id="result-sub"></p>
+    <button class="shot-btn" id="play-again">PLAY AGAIN</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
