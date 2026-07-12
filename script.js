@@ -1,18 +1,3 @@
-/* ============================================================
-   PENALTY — game logic
-   Notes for a Python dev reading JS for the first time:
-   - `const` / `let`  ≈ variable assignment (const = won't be reassigned)
-   - `document.getElementById('x')` ≈ grabbing a widget by its id,
-      like a tkinter widget reference
-   - `element.textContent = "..."`  ≈ label.config(text="...")
-   - `element.addEventListener('click', fn)` ≈ button.bind("<Button-1>", fn)
-   - `array.forEach(item => {...})` ≈ for item in array: ...
-   - Arrow functions `x => x + 1` ≈ lambda x: x + 1
-   ============================================================ */
-
-// ---------- STATIC DATA ----------
-// Object literal ≈ Python dict. Each team has a flag emoji + a
-// player list used only for the cosmetic "who's shooting" display.
 const TEAMS = {
   france: {
     name: "France",
@@ -155,8 +140,7 @@ document.querySelectorAll(".shot-btn[data-dir]").forEach(btn => {
 });
 
 // Returns a Promise that resolves with "left" | "straight" | "right"
-// once the user clicks a button — like Python's
-// `direction = input("Guess their shot: ")` but non-blocking.
+// once the user clicks a button
 function askKeeperChoice() {
   return new Promise(resolve => {
     awaitingKeeperChoice = true;
@@ -165,17 +149,11 @@ function askKeeperChoice() {
   });
 }
 
-// `wait(ms)` turns setTimeout into something you can `await`, the same
-// way `await asyncio.sleep(ms)` pauses a Python coroutine without
-// blocking anything else on the page.
+
 function wait(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-// `async function` = a function that's allowed to use `await` inside it.
-// Reading top to bottom, this now runs exactly like a script: kick,
-// wait, show result, wait, THEN the opponent kicks, wait, show result,
-// then move to the next round. No nested callbacks.
 async function takeTurn(userDirection) {
   state.locked = true;
   setButtons(false);
@@ -198,12 +176,12 @@ async function takeTurn(userDirection) {
   resetPitch();
   await wait(500);
 
-  // ---------- OPPONENT'S KICK (now actually shown, not just narrated) ----------
+  // ---------- OPPONENT'S KICK  ----------
   const oppName = TEAMS[state.oppTeamKey].name;
   renderRound("opp"); // highlight shifts to the opponent's shooter
   logLine(`${oppName} steps up... where do you send your keeper?`);
 
-  const yourKeeperDirection = await askKeeperChoice(); // YOU decide, no more randomness here
+  const yourKeeperDirection = await askKeeperChoice();
   logLine(`Keeper dives ${yourKeeperDirection}...`);
   await wait(500); // brief pause so the choice reads before the kick resolves
 
@@ -248,8 +226,6 @@ function logLine(text) {
 }
 
 // ---------- BALL / KEEPER VISUAL STATE ----------
-// Just sets CSS classes — the actual animation timing is controlled by
-// the `await wait(...)` calls in takeTurn(), not by this function.
 function showShot(direction, keeperDirection) {
   const ball = document.getElementById("ball");
   const keeper = document.getElementById("keeper");
