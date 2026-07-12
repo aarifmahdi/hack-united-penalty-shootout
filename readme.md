@@ -10,12 +10,8 @@ reacts randomly, so no pattern to learn, every match plays differently.
 If it's tied after 5, it goes to sudden death, just like a real shootout.
 
 ## Why it's built this way
-- **No frameworks, no build step.** Pure HTML/CSS/JS so it loads instantly
+- **No frameworks** Pure HTML/CSS/JS so it loads instantly
   and runs anywhere, including directly off GitHub Pages.
-- **Random keeper AI** on purpose, not a placeholder — a pattern-learnable
-  keeper would make the game solvable after a few tries.
-- **Opponent accuracy modeled at ~72%**, roughly matching real-world penalty
-  conversion rates, so the CPU side feels fair rather than arbitrary.
 
 ## Run it
 Just open `index.html` in a browser — no install needed. Or serve it locally:
